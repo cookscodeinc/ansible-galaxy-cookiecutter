@@ -1,6 +1,6 @@
-# Makefile for example-site
+# Makefile for {{ cookiecutter.namespace }}.{{ cookiecutter.project_name }}
 # =========================================
-# Project: homelab
+# Project: {{ cookiecutter.project_name }}
 # =========================================
 SHELL := /bin/bash
 .SHELLFLAGS := -O globstar -c
