@@ -1,14 +1,15 @@
+# yaml lint
 ---
-name: Template YAML Lint
+name: Cookiecutter template YAML lint
 
 on:
   push:
-    branches: [master, develop]
+    branches: [main, develop]
   pull_request:
-    branches: [master, develop]
+    branches: [main, develop]
 
 jobs:
-  lint:
+  yaml-lint:
     runs-on: ubuntu-latest
 
     steps:
