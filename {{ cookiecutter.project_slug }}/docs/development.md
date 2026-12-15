@@ -107,3 +107,18 @@ from Actions, and never reuse an already published version.
 ## Molecule tests
 
 See [Molecule role testing](molecule.md) for read-only contract tests and opt-in runtime scenarios.
+
+## Role standards
+
+`tests/test_role_standards.py` checks that every role follows the current role standard:
+
+- `tasks/state/install.yml`, `uninstall.yml` and `teardown.yml`, chosen by `<role>_state`;
+- OS-specific values only in `vars/debian.yml`, `vars/redhat.yml` and `vars/archlinux.yml`, named `<role>_os_*`,
+  loaded by `tasks/main.yml` from `ansible_facts['os_family']` and joined in `vars/main.yml`;
+- `defaults/main.yml` names start with `<role>_`, include `<role>_state`, and are the options of
+  `meta/argument_specs.yml` (any default given there equals the one in `defaults/main.yml`);
+- a `README.md`.
+
+New roles must pass. Roles made before the standard are listed in `NOT_YET_STANDARD` in that test. The list may only
+shrink: when a role is brought up to the standard, the test requires its name to be removed, and no name is ever
+added. Roles are fixed, never deleted, to empty the list.
