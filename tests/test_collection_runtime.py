@@ -407,13 +407,14 @@ def test_generated_registry_contract(
             "tests/test_galaxy_release.py",
             "tests/test_github_release.py",
             "tests/test_molecule_coverage.py",
+            "tests/test_role_standards.py",
         ],
         cwd=project,
         check=True,
         capture_output=True,
         text=True,
     )
-    assert "42 passed" in result.stdout
+    assert "45 passed, 1 skipped" in result.stdout
     assert_generated_cla(project)
 
 
