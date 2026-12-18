@@ -33,6 +33,20 @@ def test_bake_with_defaults(cookies: Cookies) -> None:
     test_file = result.project_path / "LICENSE.md"
     assert test_file.exists()
 
+    # Execution environment support: the dependency files ansible-builder reads, and ansible-navigator's settings.
+    for name in (
+        "meta/execution-environment.yml",
+        "meta/ee-requirements.txt",
+        "meta/ee-bindep.txt",
+        "ansible-navigator.yml",
+    ):
+        rendered = (result.project_path / name).read_text(encoding="utf-8")
+        assert "cookiecutter" not in rendered, name
+    assert 'python: "meta/ee-requirements.txt"' in (result.project_path / "meta/execution-environment.yml").read_text(
+        encoding="utf-8"
+    )
+    assert '"ansible-navigator.yml"' in (result.project_path / "galaxy.yml").read_text(encoding="utf-8")
+
 
 def test_bake_with_custom_name(cookies: Cookies) -> None:
     """Ensure custom project_name works."""
