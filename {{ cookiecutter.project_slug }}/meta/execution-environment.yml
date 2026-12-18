@@ -1,0 +1,14 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.author,
+  cookiecutter.project_slug,
+  file_name='./meta/execution-environment.yml',
+  comment_style='hash') -}}
+---
+# Controller-side dependencies of this collection, read by ansible-builder when the collection is installed into
+# an execution environment. Check with: ansible-builder introspect --sanitize <collections path>
+version: 1
+dependencies:
+  python: "meta/ee-requirements.txt"
+  system: "meta/ee-bindep.txt"
