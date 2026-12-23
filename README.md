@@ -87,6 +87,24 @@ The <strong>ansible-galaxy-cookiecutter</strong> is used to maintain the build a
   <li><a href="https://cookscodeinc.github.io/ansible-galaxy-cookiecutter/manual/introduction/installation-guide">Installation guide</a></li>
 </ul>
 
+<h3 id="cla-check-in-generated-projects">CLA check in generated projects</h3>
+
+<p>A project generated with the <code class="language-plaintext highlighter-rouge">CLA</code> contribution model starts with two checks:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">.github/workflows/cla.yml</code> runs CLA Assistant on GitHub.</li>
+  <li><code class="language-plaintext highlighter-rouge">.forgejo/workflows/cla.yml</code> applies the same rule on a Forgejo server. GitHub ignores it.</li>
+</ul>
+
+<p>The Forgejo check needs a runner with the label <code class="language-plaintext highlighter-rouge">docker</code> whose image has Python 3, and no settings.
+A server’s runner can set <code class="language-plaintext highlighter-rouge">COOKSCODEINC_FORGEJO_URL</code> (the server’s address as jobs reach it) and
+<code class="language-plaintext highlighter-rouge">COOKSCODEINC_CLA_ACCOUNTS</code> (its accounts and its own allowlist); the file describes both.</p>
+
+<p>Forgejo runs <code class="language-plaintext highlighter-rouge">.github/workflows</code> only while a project has no <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>. To run the other
+generated checks on Forgejo, copy them to <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>.</p>
+
+<p>Push the first commit to both <code class="language-plaintext highlighter-rouge">main</code> and <code class="language-plaintext highlighter-rouge">develop</code>, so that pull requests into either one are checked.</p>
+
 <h2 id="-documentation">📚 Documentation</h2>
 
 <p>The ansible-galaxy-cookiecutter documentation is available at <a href="https://cookscodeinc.github.io/ansible-galaxy-cookiecutter">docs</a>.</p>
