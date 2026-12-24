@@ -285,7 +285,7 @@ def test_relative_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
         capture_output=True,
         text=True,
     )
-    assert (tmp_path / "jcook3701.ansible_galaxy_collection" / "roles").is_dir()
+    assert (tmp_path / "example.ansible_galaxy_collection" / "roles").is_dir()
 
 
 def assert_development_contract(project: Path, makefile: str) -> None:
