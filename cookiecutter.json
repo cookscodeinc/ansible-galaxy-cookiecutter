@@ -1,13 +1,13 @@
 {
-  "namespace": "jcook3701",
+  "namespace": "example",
   "__namespace": "{{ cookiecutter.namespace|lower|replace('-', '_')|replace(' ', '_') }}",
   "project_name": "ansible-galaxy-collection",
   "__project_name": "{{ cookiecutter.project_name|lower|replace('-', '_')|replace(' ', '_') }}",
   "project_slug": "{{ cookiecutter.__namespace }}.{{ cookiecutter.__project_name }}",
   "__title": "{{ cookiecutter.namespace }} {{ cookiecutter.project_name }}",
   "company": null,
-  "author": "Jared W. Cook",
-  "email": "jcook3701+github@gmail.com",
+  "author": "Example Author",
+  "email": "author@example.com",
   "version": "1.0.0",
   "timezone": [
     "America/Los_Angeles"
@@ -61,13 +61,13 @@
     "yamllint": true,
     "cookiecutter": false
   },
-  "ga_tracking": "G-C7PWLWSHB9",
+  "ga_tracking": "",
   "github_org": null,
-  "github_username": "jcook3701",
+  "github_username": "example-owner",
   "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
   "twitter_username": "",
-  "linkedin_usercode": "jared-cook-b3585a114",
-  "buymeacoffee_username": "jcook3701",
+  "linkedin_usercode": "",
+  "buymeacoffee_username": "",
   "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
   "theme": [
     "just-the-docs/just-the-docs@v0.12.0",
