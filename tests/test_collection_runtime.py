@@ -183,6 +183,7 @@ def test_collection_runtime(
     tools = metadata["optional-dependencies"]["tools"]
     assert "molecule==26.11.1" in tools
     assert "djlint==1.54.2" in tools
+    assert "pytest-xdist>=3.8" in tools
     hooks = yaml.safe_load((project / ".pre-commit-config.yaml").read_text())["repos"]
     lint = next(repo for repo in hooks if repo["repo"].endswith("ansible-lint.git"))
     assert lint["rev"] == "v26.11.1"
