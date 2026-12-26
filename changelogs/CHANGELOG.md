@@ -540,9 +540,6 @@ Lock collection release preparation tools
 
 * fix(libs): Removed ansible-lint from tools install. I might pre-commit to mange ansible-linting to avoid package conflicts.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Feat 001 (#4)
 
 * docs(readme): dependency updates.
@@ -577,9 +574,6 @@ Co-authored-by: jcook3701 <jcook3701@gmail.com>
 
 * fix(timestamp): seeing if setting timestamp to hidden var fixes cookiecutter_project_upgrader issues.  Also fixes to cookiecutter_project_upgrader command in makefile.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Merge pull request #5 from jcook3701/develop
 
 Feat 001 (#4)
