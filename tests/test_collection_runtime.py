@@ -198,6 +198,12 @@ def test_collection_runtime(
     generated = json.loads((project / "cspell.json").read_text())
     assert generated["import"] == shared["import"]
     assert "words" not in generated
+    assert (project / ".gitmodules").read_text() == (ROOT / ".gitmodules").read_text()
+    assert "newest-spelling-dictionary" in [
+        hook["id"] for repo in hooks for hook in repo["hooks"]
+    ]
+    manifest = yaml.safe_load((project / "galaxy.yml").read_text())
+    assert {".gitmodules", "vendor"} <= set(manifest["build_ignore"])
     _assert_release_preparation_lock(project)
     _assert_publication_locks(project)
     makefile = (project / "Makefile").read_text()
