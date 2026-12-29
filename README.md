@@ -1,3 +1,1 @@
-# Cookiecutter Ansible Galaxy
-
-# Description
+# ansible-galaxy-cookiecutter
