@@ -80,7 +80,7 @@ mdurl==0.1.2
 msgpack==1.2.4
 mypy==2.4.1
 mypy-extensions==1.2.0
-myst-parser==5.2.0
+myst-parser==5.2.1
 nab==0.0.32
 nab-index==0.0.32
 nab-markersets==0.0.32
