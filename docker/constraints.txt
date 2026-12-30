@@ -56,7 +56,7 @@ h11==0.16.0
 httpcore2==2.16.2
 httpx2==2.16.2
 identify==2.6.20
-idna==3.20
+idna==3.22
 imagesize==2.0.1
 iniconfig==2.3.1
 installer==1.1.0
