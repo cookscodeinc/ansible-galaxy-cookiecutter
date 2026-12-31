@@ -1,0 +1,3 @@
+---
+release_summary: >-
+    This is the initial release of the {{ cookiecutter.project_slug }} collection. {{ cookiecutter.description }}

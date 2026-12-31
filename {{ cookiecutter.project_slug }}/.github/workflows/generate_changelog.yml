@@ -1,0 +1,36 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+	cookiecutter.license,
+	cookiecutter.author,
+	cookiecutter.project_slug,
+	file_name='generate_changelog.yml',
+	comment_style='hash') -}}
+---
+name: Validate Changelog Fragments
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  changelog-fragments:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install changelog tools
+        run: python -m pip install "antsibull-changelog>=0.34"
+      - name: Check pull request changelog
+        run: python .github/scripts/changelog_fragment.py
+      - name: Validate changelog fragments
+        run: antsibull-changelog lint

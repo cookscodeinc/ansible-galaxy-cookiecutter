@@ -1,0 +1,69 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.author,
+  cookiecutter.project_slug,
+  file_name='galaxy.yml',
+  comment_style='hash') -}}
+---
+namespace: "{{ cookiecutter.__namespace }}"
+name: "{{ cookiecutter.__project_name }}"
+version: "{{ cookiecutter.version }}"
+authors:
+  - "{{ cookiecutter.author }} @{{ cookiecutter.github_username }}"
+license:
+  - {{ cookiecutter.license }}
+readme: ./README.md
+description: >
+  {{ cookiecutter.description }}
+
+tags:
+  - lab
+  - homelab
+  - automation
+  - infrastructure
+
+dependencies:
+  # example.collection: "*"
+  community.general: ">=12.0.0"
+
+build_ignore:
+  - "ansible-navigator.yml"
+  - "molecule"
+  - "roles/*/molecule"
+  - "*.tar.gz"
+  - ".gitignore"
+  - ".gitattributes"
+  - ".gitmodules"
+  - ".git"
+  - ".github"
+  - ".ansible-lint*"
+  - ".mypy_cache"
+  - ".pytest_cache"
+  - ".ruff_cache"
+  - ".yamllint"
+  - ".pre-commit-config.yaml"
+  - "pyproject.toml"
+  - "galaxy-importer.cfg"
+  - "cspell.json"
+  - "autodoc.config.yaml"
+  - ".cookiecutter_includes"
+  - "importer_result.json"
+  - "tests"
+  - "docs"
+  - "vendor"
+  - "collections"
+  - ".ansible"
+  - ".venv"
+  - "Makefile"
+  - "release-policy.json"
+
+repository: >-
+  {{ cookiecutter.repo_url }}
+documentation: >-
+  {{ cookiecutter.repo_url }}/blob/{{ cookiecutter._default_branch }}/README.md
+homepage: >-
+  {{ cookiecutter.repo_url }}
+issues: >-
+  {{ cookiecutter.repo_url }}/issues
+...

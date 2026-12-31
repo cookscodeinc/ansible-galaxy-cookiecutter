@@ -1,0 +1,19 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.author,
+  cookiecutter.project_slug,
+  file_name='./ansible-navigator.yml',
+  comment_style='hash') -}}
+---
+# Settings for ansible-navigator, which runs this collection's playbooks, lint and checks inside an execution
+# environment (a container image with ansible-core and the collection's controller-side dependencies).
+# No image is named here: set ANSIBLE_NAVIGATOR_EXECUTION_ENVIRONMENT_IMAGE, or pass --execution-environment-image.
+ansible-navigator:
+  execution-environment:
+    enabled: true
+    pull:
+      policy: "missing"
+  mode: "stdout"
+  playbook-artifact:
+    enable: false

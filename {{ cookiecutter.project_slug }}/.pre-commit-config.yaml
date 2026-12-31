@@ -1,0 +1,82 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.author,
+  cookiecutter.project_slug,
+  file_name='pre-commit-config.yaml',
+  comment_style='hash') -}}
+---
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
+repos:
+
+  - repo: https://github.com/ansible/ansible-lint.git
+    rev: v26.11.1
+    hooks:
+      - id: ansible-lint
+        language_version: "python{{ cookiecutter.python_version }}"
+        args: ["-q"]
+        pass_filenames: false
+        stages: [manual]
+        additional_dependencies:
+          - "ansible-core>=2.16.19,<2.20,!=2.17.*"
+          - "ansible"
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+        exclude: "docs/jekyll/ansible-docs/ansible-autodoc.md"
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md, --markdown-linebreak-ext=mdx]
+        exclude: "docs/jekyll/ansible-docs/ansible-autodoc.md"
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-json
+        exclude: "docs/cookiecutter_input.json"
+      - id: check-toml
+        exclude: "cliff.toml"
+      - id: check-case-conflict
+      - id: check-added-large-files
+      - id: check-symlinks
+
+  - repo: https://github.com/psf/black
+    rev: 26.10.1
+    hooks:
+      - id: black
+
+  - repo: local
+    hooks:
+      - id: generate-docs
+        name: Generate Documentation
+        entry: make build-docs
+        language: system
+        always_run: true
+        pass_filenames: false
+
+  # The shared dictionary follows cookscodeinc/cspell-dictionary by itself: nobody raises it here.
+  - repo: local
+    hooks:
+      - id: newest-spelling-dictionary
+        name: Fetch the newest shared spelling dictionary
+        entry: bash -c 'git submodule update --init --remote vendor/cspell-dictionary || test -f vendor/cspell-dictionary/cspell.json'
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [commit-msg]
+
+  - repo: https://github.com/streetsidesoftware/cspell-cli
+    rev: v10.5.0
+    hooks:
+      - id: cspell
+        stages: [commit-msg]
+        args: ["--config", "./cspell.json"]
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
